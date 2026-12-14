@@ -1,6 +1,6 @@
 FROM debian:bookworm-slim AS build
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    git make g++ ca-certificates && rm -rf /var/lib/apt/lists/*
+    git make g++ clang ca-certificates && rm -rf /var/lib/apt/lists/*
 RUN git clone --depth 1 https://github.com/Adam-Kulju/Patricia /src
 WORKDIR /src/engine
 # avoid building for the build machine's exact CPU, which can crash on the host
